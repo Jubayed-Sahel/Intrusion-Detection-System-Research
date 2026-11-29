@@ -4,7 +4,7 @@
 
 ## Manuscripts, literature, and venue preparation
 
-- `paper/ieee/` and `paper/conference/` — historical editable sources; superseded PDFs and the anonymous review ZIP have been removed
+- Only `paper/journal/` is retained as the current editable manuscript; older versions remain available in Git history.
 - `output/pdf/xai_ids_traffic_sources_and_feature_masking.pdf` and `paper/journal/` — journal-format manuscript with protocol shortcut controls and TCP-only sensitivity
 - [Training-size protocol](TRAINING_SCALE_PROTOCOL.md), [48 model results](outputs/training_scale/metrics.csv), and [experiment runner](run_training_scale.py) — 10,000, 40,000, and 160,000 training rows per model on the same eight complete GeNIS source holdouts
 - [Independent TCP protocol](INDEPENDENT_TCP_PROTOCOL.md), [error counts](outputs/independent_tcp/metrics.csv), [label coverage](outputs/independent_tcp/coverage.csv), and [acquisition and execution manifest](outputs/independent_tcp/manifest.json) — replay with `python run_independent_tcp.py` after downloading the [PDMFC v1 CSV](https://zenodo.org/records/16943481) to `data/official/16943481/labeled_cicflow_genelen.csv` and preparing the original GeNIS and OCPP inputs
@@ -63,6 +63,8 @@ See [the closeout](PAPER_WORK_REMAINING.md) for the source-holdout, uncapped, in
 - `outputs/recent2025/alert_reports/gotham_binary_xgb_example.md`
 
 ## Reproduction
+
+The 29 November post-hoc budget sensitivity supplement is defined in `MASKING_BUDGET_PROTOCOL.md`. `outputs/masking_budget_20261129/contrasts.csv` contains all 96 contrasts, `group_differences.csv` retains the connection-level values, and `manifest.json` records hashes, analysis settings and scope. Run `python run_masking_budget.py --verify` to reconstruct the summaries from frozen fidelity records. The journal manuscript includes the budget-specific table and preserves negative results. This analysis reuses the original diagnostic cohort and does not add independent observations.
 
 See the current-study commands in `README.md`. Raw official data, prepared parquet files, and serialized models stay local and are not part of the Git package.
 

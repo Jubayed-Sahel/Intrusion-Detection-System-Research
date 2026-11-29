@@ -18,6 +18,7 @@ from . import journal_audit
 from . import independent_tcp
 from . import training_scale
 from . import journal_revision
+from run_masking_budget import manuscript_latex as masking_budget_latex
 
 
 ROOT = recent_paper.ROOT
@@ -102,6 +103,7 @@ def export(results, project=PROJECT, journal=False):
         journal_abstract, journal_paragraphs = journal_audit.manuscript_text(ROOT)
         scale_paragraphs = training_scale.manuscript_text(ROOT)
         tcp_paragraphs = independent_tcp.manuscript_text(ROOT)
+        budget_table, budget_paragraph = masking_budget_latex(ROOT)
     # Reuse the exact data-driven narrative, tables and bibliography. IEEEtran
     # takes responsibility for typography and page layout instead of ReportLab.
     story = recent_paper.build_story(manifest, tables, 252, [], results)
@@ -127,7 +129,9 @@ def export(results, project=PROJECT, journal=False):
                                  "from false alarms using the same three-field feature set. High attack recall "
                                  "coexists with near-universal alerts on benign TCP traffic in both captures. "
                                  "The capture is the replication unit; these flow counts do not establish "
-                                 "precision across a population of networks.\n"])
+                                 "precision across a population of networks.\n",
+                                 r"\subsection{Budget-specific explanation sensitivity}",
+                                 budget_table, budget_paragraph])
                 body.append(r"\section{" + tex_escape(title) + "}")
             elif item.style.name == "Subsection":
                 title = re.sub(r"^[A-Z]\.\s*", "", item.getPlainText())

@@ -6,6 +6,13 @@ These edits change reporting and attribution, not recorded experiment results.
 
 
 def revise_paragraph(content):
+    if content.startswith("Source holdouts expose missed attacks that aggregate scores can hide."):
+        return content.replace(
+            "contexts, but retained-feature donor replacement weakens the GeNIS gaps.",
+            "contexts when the four budgets are averaged. Eight individual-budget contrasts "
+            "instead have negative means on Gotham binary detection, and retained-feature donor "
+            "replacement weakens the GeNIS gaps."
+        )
     if content.startswith("An explanation ranking can appear effective "):
         return (
             "This study examines two choices in evaluating explainable intrusion detectors: "

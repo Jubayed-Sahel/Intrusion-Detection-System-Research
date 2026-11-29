@@ -1,5 +1,5 @@
 {
-  "checked_date": "2026-11-23",
+  "checked_date": "2026-11-29",
   "scope": "Local consistency and formatting; not author approval or venue certification",
   "citation_structure": {
     "references": 37,
@@ -161,8 +161,7 @@
     "type3_fonts": 0,
     "font_references_checked": 40,
     "anonymous": false,
-    "sha256": "bf15d72d197671a854fb772da6d378fda1dcb12b7c24802bf6d43f484e474c17"
+    "sha256": "89e86ade223266c83dd472aeb3f867d27910a00dbed73c628276b7c1c3802a35"
   },
-  "conference_references": 32,
   "journal_references": 39
 }

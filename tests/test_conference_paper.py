@@ -16,11 +16,8 @@ class ConferencePaperTests(unittest.TestCase):
         for key, title in expected.items():
             self.assertIn(title.casefold(), bib[key].casefold())
 
-    def test_review_source_is_anonymous_and_has_complete_first_use_bibliography(self):
-        source = Path("paper/conference/main.tex").read_text(encoding="utf-8")
-        for name in ("Jubayed", "Nafiul", "Shadman", "Jubayed-Sahel", "github.com"):
-            self.assertNotIn(name, source)
-        self.assertIn("pdfauthor={}", source)
+    def test_current_journal_has_complete_first_use_bibliography(self):
+        source = Path("paper/journal/main.tex").read_text(encoding="utf-8")
         cited = []
         for block in re.findall(r"\\cite\{([^}]+)\}", source):
             for key in block.split(","):
@@ -28,7 +25,7 @@ class ConferencePaperTests(unittest.TestCase):
                     cited.append(key)
         self.assertEqual(cited, re.findall(r"\\bibitem\{([^}]+)\}", source))
         self.assertIn("post-hoc", source)
-        self.assertIn("whole-archive MD5", source)
+        self.assertIn("complete archive", source)
 
 
 if __name__ == "__main__":

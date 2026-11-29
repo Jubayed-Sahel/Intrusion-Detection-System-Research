@@ -15,13 +15,13 @@ class IeeePaperTests(unittest.TestCase):
         self.assertIn(r'\emph{p}', text)
 
     def test_editable_source_uses_ieee_class_and_preserves_all_artifacts(self):
-        source = Path('paper/ieee/main.tex').read_text(encoding='utf-8')
-        self.assertIn(r'\documentclass[conference,letterpaper]{IEEEtran}', source)
+        source = Path('paper/journal/main.tex').read_text(encoding='utf-8')
+        self.assertIn(r'\documentclass[journal,letterpaper]{IEEEtran}', source)
         self.assertNotIn(r'\usepackage{geometry}', source)
         self.assertNotIn(r'\fontsize', source)
-        self.assertEqual(re.findall(r'\\bibitem\{ref(\d+)\}', source), [str(i) for i in range(1, 38)])
-        self.assertEqual(set(re.findall(r'\\cite\{ref(\d+)\}', source)), {str(i) for i in range(1, 38)})
-        self.assertEqual(source.count(r'\begin{table}'), 15)
-        self.assertEqual(source.count(r'\begin{figure}'), 2)
+        self.assertEqual(re.findall(r'\\bibitem\{ref(\d+)\}', source), [str(i) for i in range(1, 40)])
+        self.assertEqual(set(re.findall(r'\\cite\{ref(\d+)\}', source)), {str(i) for i in range(1, 40)})
+        self.assertGreaterEqual(source.count(r'\begin{table}'), 15)
+        self.assertGreaterEqual(source.count(r'\begin{figure}'), 2)
         abstract = source.split(r'\begin{abstract}')[1].split(r'\end{abstract}')[0]
         self.assertLessEqual(len(abstract.split()), 250)

@@ -15,7 +15,8 @@
       "reading_scope": "provider_record",
       "judgment": "supports_the_stated_scope",
       "review_note": "Provider record; file use and hashes checked in project provenance.",
-      "citation_context_sha256": "ab5fd0608bc1c096846da9708c773911e8792bcc1683e0a337f40a21b0db2623"
+      "citation_context_sha256": "66f9b43896fa8f4d8850d6ce7a06027f80b7e3528de12889b4a4723fecc72e86",
+      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained."
     },
     {
       "key": "ref2",
@@ -24,7 +25,8 @@
       "reading_scope": "publisher_abstract",
       "judgment": "supports_the_stated_scope",
       "review_note": "Publisher abstract and registered authors/volume/article number; no claim about reproducing their generation pipeline.",
-      "citation_context_sha256": "ab5fd0608bc1c096846da9708c773911e8792bcc1683e0a337f40a21b0db2623"
+      "citation_context_sha256": "66f9b43896fa8f4d8850d6ce7a06027f80b7e3528de12889b4a4723fecc72e86",
+      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained."
     },
     {
       "key": "ref3",
@@ -33,7 +35,8 @@
       "reading_scope": "provider_record",
       "judgment": "supports_the_stated_scope",
       "review_note": "Provider record and version; the full-archive checksum remains unverified.",
-      "citation_context_sha256": "0fcef0f05fcb21adcb0967d46a11c2a55a32ec8c8b8a01f04b25be9f74132ad6"
+      "citation_context_sha256": "5585853d8a9c391e766cf55a0f19817286033ed999205ff35ad712a32828406c",
+      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained."
     },
     {
       "key": "ref4",
@@ -44,7 +47,8 @@
       "review_note": "Dataset description and methods; explicitly the cited version.",
       "local_source": "data/reference_papers/gotham2025.pdf",
       "local_sha256": "037ba7a1c857a7854a7eddcd6c7be5307864a44f413a37cbed06b738b7d6ac6f",
-      "citation_context_sha256": "0fcef0f05fcb21adcb0967d46a11c2a55a32ec8c8b8a01f04b25be9f74132ad6"
+      "citation_context_sha256": "5585853d8a9c391e766cf55a0f19817286033ed999205ff35ad712a32828406c",
+      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained."
     },
     {
       "key": "ref5",
@@ -417,5 +421,6 @@
       "review_note": "Provider description, corporate creator, version and CSV checksum; our per-label/TCP counts come from frozen artifacts.",
       "citation_context_sha256": "8a94450804f5c77bd9119d99cc7d618683c499d17d003907567b306c9d2823b6"
     }
-  ]
+  ],
+  "context_recheck_date_local": "2026-11-29"
 }

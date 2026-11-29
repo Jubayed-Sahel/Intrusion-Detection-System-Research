@@ -1,6 +1,10 @@
 # Research closeout and remaining work
 
-Updated 23 November 2026. The documented research and current editorial/reference checks are complete within their stated scopes. Author and submission details are reserved for the final step at the user’s request.
+Updated 29 November 2026. The documented research and current editorial/reference checks are complete within their stated scopes. Author and submission details are reserved for the final step at the user’s request.
+
+Closeout revision, 29 November 2026: the journal draft includes the post-hoc masking-budget replay defined in `MASKING_BUDGET_PROTOCOL.md`. All 96 contrasts and connection-level differences are retained under `outputs/masking_budget_20261129/`; 88 means are positive and eight are negative. The negative means all occur in Gotham binary contexts. Holm-adjusted direction tests favor TreeSHAP in 79 contrasts and LIME in none; direction tests and mean intervals address different questions. The abstract and conclusion now distinguish four-budget averages from individual budgets. This is reuse of frozen evidence, not independent replication. The source-reading scope is unchanged; citation-context records explicitly document the abstract-only fingerprint changes.
+
+The review applied the Statistician and Research Synthesist workflows from [agency-agents](https://github.com/msitarzewski/agency-agents/tree/8ae6164602c95ca78828b148b9052460ee426885). These are review instructions, not scientific evidence or additional independent researchers. Existing local manuscript and analysis changes were preserved and checked.
 
 Editorial revision, 16 November 2026: the journal paper now states three research questions covering explanation sensitivity, source and training-size transfer, and independent-capture diagnostics. The abstract quantifies masking sensitivity and PDMFC false-alarm rates. A TCP-only comparison table derives error counts from the frozen OCPP and PDMFC results, and the reproducibility section links the public evidence snapshot at commit `dc61046`. The revised PDF is 11 pages. No new experiments or broader validation claims were added.
 
@@ -19,7 +23,7 @@ Reference and writing revision, 23 November 2026: all 39 journal citations were 
 ## Research package
 
 - [Journal-format manuscript](output/pdf/xai_ids_traffic_sources_and_feature_masking.pdf) and [editable LaTeX](paper/journal/main.tex)
-- Only the current journal PDF is distributed; superseded PDFs and the anonymous review ZIP have been removed. Historical editable sources remain for reproducibility.
+- Only the current journal PDF is distributed; superseded PDFs and the anonymous review ZIP have been removed. Older editable sources have also been removed from the current checkout; Git history preserves them.
 - [Index of protocols, results, and rerun instructions](SUPPLEMENTARY_INDEX.md)
 - Run `python -m unittest discover -s tests` and `python verify_research_closeout.py` for the local checks. The latter replays frozen evidence from a clean checkout without raw data or fitted models. With the official GeNIS and Gotham inputs present, `--verify-raw` also rehashes the consumed source files. The verification is an internal replay of recorded evidence. It does not establish independent retraining of all experiments.
 

@@ -10,7 +10,7 @@
 \author{Jubayed Ahmed Sahel, Nafiul Alam Chowdhury, and Shadman Shihab}
 \maketitle
 \begin{abstract}
-Intrusion detectors and their explanations can look reliable when evaluation preserves traffic-source patterns or uses a single feature replacement rule. We audit Random Forest and XGBoost detectors with TreeSHAP and LIME on the official GeNIS and Gotham 2025 releases. On a frozen connection-group split, TreeSHAP produces greater target-probability drops in all 24 paired contexts under median/mode replacement after Holm adjustment. At seed 42, retained-feature donor replacement reduces GeNIS mean gaps from 0.115-0.306 to 0.002-0.011, with three of four pointwise 95\% intervals including zero. Uncapped, group-purged source tests cover 37,941,390 eligible records. In one GeNIS scenario, XGBoost misses 10,003 of 11,995 attacks. On an independent EV-charging capture, a GeNIS-trained protocol-only rule reaches 0.920 macro-F1, compared with 0.865 to 0.874 for protocol-and-port trees. On TCP alone, both trees flag 161 of 162 benign flows. On PDMFC TCP traffic, the same three-field models flag 98.6-99.0\% of 12,006 benign flows. The findings distinguish evidence about detector transfer from evidence about explanation fidelity under a specified replacement rule.
+Intrusion detectors and their explanations can look reliable when evaluation preserves traffic-source patterns or uses a single feature replacement rule. We audit Random Forest and XGBoost detectors with TreeSHAP and LIME on the official GeNIS and Gotham 2025 releases. On a frozen connection-group split, TreeSHAP produces greater target-probability drops in all 24 paired contexts under median/mode replacement after Holm adjustment. At seed 42, retained-feature donor replacement reduces GeNIS mean gaps from 0.115-0.306 to 0.002-0.011, with three of four pointwise 95\% intervals including zero. Uncapped, group-purged source tests cover 37,941,390 eligible records. In one GeNIS scenario, XGBoost misses 10,003 of 11,995 attacks. On an independent EV-charging capture, a GeNIS-trained protocol-only rule reaches 0.920 macro-F1, compared with 0.865 to 0.874 for protocol-and-port trees. On TCP alone, both trees flag 161 of 162 benign flows. On PDMFC TCP traffic, the same three-field models flag 98.6-99.0\% of 12,006 benign flows. Separating the four deletion budgets reveals eight negative TreeSHAP-minus-LIME means among 96 contrasts, all in Gotham binary detection, despite positive four-budget averages. The findings distinguish evidence about detector transfer from evidence about explanation fidelity under a specified replacement rule.
 \end{abstract}
 \begin{IEEEkeywords}Explainable artificial intelligence, explanation fidelity, feature masking, intrusion detection, traffic shift.\end{IEEEkeywords}
 \section{Introduction}
@@ -392,6 +392,24 @@ PDMFC / XGB & 11,834 / 12,006 & 98.6\% & 123 / 37,226 \\
 \end{table}
 The TCP-only comparison in Table~\ref{tab:external-tcp} separates missed attacks from false alarms using the same three-field feature set. High attack recall coexists with near-universal alerts on benign TCP traffic in both captures. The capture is the replication unit; these flow counts do not establish precision across a population of networks.
 
+\subsection{Budget-specific explanation sensitivity}
+\begin{table}[!t]\centering
+\caption{Budget-specific TreeSHAP-minus-LIME mean ranges across three seeds}
+\label{tab:budget-specific}
+\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{p{.28\columnwidth}*{4}{>{\centering\arraybackslash}p{\dimexpr .18\columnwidth-5pt\relax}}}\toprule
+\textbf{Context} & \textbf{k=1} & \textbf{k=3} & \textbf{k=5} & \textbf{k=10} \\\midrule
+GeNIS Bin RF & [0.039, 0.096] & [0.102, 0.183] & [0.152, 0.223] & [0.159, 0.218] \\
+GeNIS Bin XGB & [0.062, 0.079] & [0.186, 0.246] & [0.271, 0.488] & [0.391, 0.450] \\
+GeNIS Multi RF & [0.020, 0.076] & [0.076, 0.136] & [0.071, 0.120] & [0.092, 0.130] \\
+GeNIS Multi XGB & [0.021, 0.035] & [0.185, 0.214] & [0.310, 0.340] & [0.342, 0.348] \\
+Gotham Bin RF & [-0.027, 0.044] & [0.147, 0.200] & [0.066, 0.152] & [-0.030, -0.008] \\
+Gotham Bin XGB & [0.139, 0.251] & [0.184, 0.205] & [0.139, 0.168] & [-0.100, -0.028] \\
+Gotham Multi RF & [0.297, 0.341] & [0.250, 0.311] & [0.135, 0.175] & [0.005, 0.035] \\
+Gotham Multi XGB & [0.270, 0.309] & [0.238, 0.311] & [0.141, 0.177] & [0.018, 0.079] \\
+\bottomrule\end{tabular}\end{table}
+A post-hoc budget-specific replay separates the four deletion budgets while keeping the same explained records, fitted models and connection weighting. Table~\ref{tab:budget-specific} retains all 96 contrasts; 88/96 means are positive. Exact two-sided sign tests, adjusted together over 96 contrasts, favor TreeSHAP in 17, 24, 23, 15 of 24 contexts at k=1, 3, 5 and 10, respectively. The saved supplement includes each mean, pointwise 95\% connection-bootstrap interval and sign count. The sign tests concern non-tied direction frequency, not mean magnitude. All eight negative means occur in Gotham binary contexts: two at k=1 and six at k=10. Three negative means at k=10 have pointwise intervals below zero, but no corrected sign test favors LIME. These are different inferential targets. A positive four-budget average therefore does not imply a TreeSHAP advantage at every budget. Ten removed predictors represent 10/69 of GeNIS features and 10/13 of Gotham features, so these budgets do not compare equal removal fractions across datasets. Seeds and budgets reuse data; this is sensitivity evidence on the diagnostic cohort.
+
 \section{Discussion and threats to validity}
 Source verification begins at the provider's exported files. The saved metadata, hashes and transformation code identify the inputs and preparation used here; they do not verify the underlying packet generation or supply independent replication. Gotham's per-member checks cover the consumed CSVs, while the complete archive's publisher checksum remains unverified. CRC32 detects transfer or extraction errors and does not establish cryptographic authenticity.
 
@@ -413,7 +431,7 @@ A clean rerun begins with the official acquisition scripts, then deterministic p
 \textbf{AI assistance disclosure:} OpenAI Codex assisted with source acquisition tooling, data auditing, experiment orchestration, and manuscript drafting.
 
 \section{Conclusion}
-Source holdouts expose missed attacks that aggregate scores can hide. Increasing the GeNIS training cohort from 10,000 to 160,000 rows improves some scenarios but does not consistently improve binary detection. The reduced-feature detectors also flag nearly all benign TCP flows in two independent captures. Separately, TreeSHAP leads LIME under median/mode deletion in all 24 primary contexts, but retained-feature donor replacement weakens the GeNIS gaps. These findings concern the evaluated detectors, captures and replacement rules. External explanation fidelity and analyst decisions remain untested.
+Source holdouts expose missed attacks that aggregate scores can hide. Increasing the GeNIS training cohort from 10,000 to 160,000 rows improves some scenarios but does not consistently improve binary detection. The reduced-feature detectors also flag nearly all benign TCP flows in two independent captures. Separately, TreeSHAP leads LIME under median/mode deletion in all 24 primary contexts when the four budgets are averaged. Eight individual-budget contrasts instead have negative means on Gotham binary detection, and retained-feature donor replacement weakens the GeNIS gaps. These findings concern the evaluated detectors, captures and replacement rules. External explanation fidelity and analyst decisions remain untested.
 
 \section*{Acknowledgment}
 The authors acknowledge Rifat Ahmed Hassan, Lecturer, Department of Electrical and Computer Engineering, North South University, Dhaka, Bangladesh, for supervising this research.

@@ -85,7 +85,7 @@ def figure(masking):
 def bibliography():
     # Resolve by bibliographic identity, not the full manuscript's mutable
     # citation numbers. Its related-work additions can renumber the methods.
-    source = (ROOT / "paper" / "ieee" / "main.tex").read_text(encoding="utf-8")
+    source = (ROOT / "paper" / "journal" / "main.tex").read_text(encoding="utf-8")
     old = dict(re.findall(r"\\bibitem\{ref(\d+)\}\s*(.*?)(?=\n\\bibitem|\n\\end\{thebibliography\})",
                           source, flags=re.S))
     aliases = {"genis_record":"10.5281/zenodo.14919237", "genis":"10.1016/j.dib.2025.111487",

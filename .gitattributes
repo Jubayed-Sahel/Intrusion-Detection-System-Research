@@ -52,3 +52,6 @@ outputs/training_scale/** -text whitespace=cr-at-eol
 INDEPENDENT_TCP_PROTOCOL.md -text whitespace=cr-at-eol
 run_independent_tcp.py -text whitespace=cr-at-eol
 outputs/independent_tcp/** -text whitespace=cr-at-eol
+MASKING_BUDGET_PROTOCOL.md -text whitespace=cr-at-eol
+run_masking_budget.py -text whitespace=cr-at-eol
+outputs/masking_budget_20261129/** -text whitespace=cr-at-eol

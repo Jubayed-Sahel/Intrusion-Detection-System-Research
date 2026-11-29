@@ -8,7 +8,7 @@ The goal is to reduce the black-box nature of an IDS: show which traffic feature
 
 **Research revision, 7 November 2026:** twenty additional papers have been reviewed through relevant full-text methods, results, and discussion; [reading notes and decisions](LITERATURE_REVIEW_20261107.md) identify the reviewed versions and distinguish 18 locally acquired PDFs from two other full texts accessed through the web. The revision strengthens comparison with prior IDS/XAI studies, separates fixed-model deletion from retraining-based evaluation, and makes failure cases and masking assumptions explicit. A new post-hoc exact-pattern exclusion evaluates eight saved seed-42 detectors and all 24 explanation contexts: after removing 379 GeNIS and 1,914 Gotham test records matching training predictors, all retained explanation means remain positive and all exploratory Holm-adjusted sign tests pass. This is a conditional sensitivity check, not a new split or independent validation. Primary experiments and frozen source snapshots remain unchanged.
 
-The [journal-format manuscript](output/pdf/xai_ids_traffic_sources_and_feature_masking.pdf) includes uncapped held-out tests, training-size comparisons, and independent TCP checks on the EV-charging and PDMFC captures. The [research closeout](PAPER_WORK_REMAINING.md) records verification and separates completed work from questions that need new evidence. Only this latest manuscript PDF is retained; earlier generated PDFs and the anonymous review ZIP have been removed. Historical editable sources remain for reproducibility.
+The [journal-format manuscript](output/pdf/xai_ids_traffic_sources_and_feature_masking.pdf) includes uncapped held-out tests, training-size comparisons, and independent TCP checks on the EV-charging and PDMFC captures. The [research closeout](PAPER_WORK_REMAINING.md) records verification and separates completed work from questions that need new evidence. Only this latest manuscript PDF is retained; earlier generated PDFs and the anonymous review ZIP have been removed. Older editable sources have also been removed from the current checkout; Git history preserves them.
 
 ## Start here
 
@@ -106,7 +106,7 @@ The current manuscript uses `\documentclass[journal,letterpaper]{IEEEtran}`. The
 
 `python build_recent_paper.py --journal` regenerates the journal LaTeX source from the verified research artifacts and compiles it using `pdflatex`. A LaTeX distribution with IEEEtran, cite, amsmath, graphicx, array, booktabs, and hyperref is required in addition to the Python dependencies. Add `--source-only` to generate sources without compiling. The `paper/journal/` folder can also be uploaded to Overleaf with `main.tex` as the main document. Direct edits to generated LaTeX are overwritten by regeneration; update the narrative/exporter to retain edits across builds.
 
-`python verify_manuscript_revision.py` checks the retained journal PDF, citation identities and the 20-paper reading record. Historical extended-report and conference sources remain in `paper/ieee/` and `paper/conference/`; their generated PDFs and review ZIP are no longer distributed.
+`python verify_manuscript_revision.py` checks the retained journal PDF, citation identities and the 20-paper reading record. Only the latest journal manuscript is retained; historical paper sources are available through Git history.
 
 ## Evaluation protocol
 

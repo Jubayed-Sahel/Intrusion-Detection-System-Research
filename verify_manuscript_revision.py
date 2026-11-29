@@ -83,8 +83,6 @@ def main():
         if path.exists():
             assert hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"]
             local_checked += 1
-    conference = (ROOT / "paper/conference/main.tex").read_text(encoding="utf-8")
-    cited = citation_keys(conference)
     journal = (ROOT / "paper/journal/main.tex").read_text(encoding="utf-8")
     journal_refs = citation_keys(journal)
     assert len(journal_refs) == 39
@@ -102,11 +100,11 @@ def main():
         citation_structure=structure, resolved_doi_titles=checked,
         additional_full_text_reviews=20, local_acquired_pdfs=18, local_pdf_hashes_rechecked=local_checked,
         journal_report=pdf_checks(journal_pdf, 12),
-        conference_references=len(cited), journal_references=len(journal_refs))
+        journal_references=len(journal_refs))
     output = ROOT / "outputs/literature_review_20261107/manuscript_validation.json"
     output.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps({k: result[k] for k in ("additional_full_text_reviews", "citation_structure",
-                                             "conference_references", "journal_references")}, indent=2))
+                                             "journal_references")}, indent=2))
     print("Current journal manuscript: searchable text, embedded fonts, no Type 3 fonts; historical source citations checked.")
 
 

@@ -53,6 +53,8 @@ def manuscript_text(root):
         f"compared with {trees.macro_f1.min():.3f} to {trees.macro_f1.max():.3f} for protocol-and-port trees. "
         f"On TCP alone, both trees flag {tcp_alerts[0]} of {tcp.benign} benign flows. "
         "On PDMFC TCP traffic, the same three-field models flag 98.6-99.0% of 12,006 benign flows. "
+        "Separating the four deletion budgets reveals eight negative TreeSHAP-minus-LIME means "
+        "among 96 contrasts, all in Gotham binary detection, despite positive four-budget averages. "
         "The findings distinguish evidence about "
         "detector transfer from evidence about explanation fidelity under a specified replacement rule."
     )

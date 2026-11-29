@@ -14,6 +14,7 @@ from src.xai_ids.training_scale import load_training_scale
 from verify_manuscript_revision import main as verify_manuscripts
 from verify_recent_benchmark import main as verify_primary
 from audit_journal_references import audit as verify_journal_references
+from run_masking_budget import verify as verify_masking_budget
 
 
 ROOT = Path(__file__).resolve().parent
@@ -80,6 +81,7 @@ def main():
     subprocess.run([sys.executable, str(OUTPUTS / "source_holdout_20261108/verify_saved_results.py")],
                    cwd=ROOT, check=True)
     checked = verify_extensions()
+    verify_masking_budget()
     verify_manuscripts()
     verify_journal_references()
     print(f"Research closeout passed. Checked {checked} extension hash references "
