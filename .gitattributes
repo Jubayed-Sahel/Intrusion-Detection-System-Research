@@ -55,3 +55,7 @@ outputs/independent_tcp/** -text whitespace=cr-at-eol
 MASKING_BUDGET_PROTOCOL.md -text whitespace=cr-at-eol
 run_masking_budget.py -text whitespace=cr-at-eol
 outputs/masking_budget_20261129/** -text whitespace=cr-at-eol
+
+run_audit_resolution.py -text whitespace=cr-at-eol
+run_scenario_overlap.py -text whitespace=cr-at-eol
+outputs/audit_resolution_20261130/** -text whitespace=cr-at-eol

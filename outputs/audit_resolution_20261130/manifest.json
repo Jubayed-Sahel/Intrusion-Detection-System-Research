@@ -1,0 +1,26 @@
+{
+  "date_local": "2026-11-30",
+  "inputs": {
+    "outputs/recent2025/run_manifest.json": "2b572a881e0d9db4b5988646233548d932162d19aa82313b3d51afedb6dc64e8",
+    "outputs/training_scale/metrics.csv": "ce23c9682890ea2d7a82b5ebf3f3fae53d3c23caa222f0ac6c8a7eebcd4ddb07",
+    "outputs/source_holdout_20261108/folds/GeNIS2025_fold01/split_audit.json": "9dbaac55b25c2600568b5a7d416670a4d7fa4cb151ced14b423e0ec0af0e54ba",
+    "outputs/source_holdout_20261108/folds/GeNIS2025_fold02/split_audit.json": "8bd0f01c11145f1e4979afa65085814267a5f3d33748b8b36a8e23d2ee530351",
+    "outputs/source_holdout_20261108/folds/GeNIS2025_fold03/split_audit.json": "10131ca2b74740387d736e3f617a70162a9a32e3e7b420bb25e138d75e1d5d1a",
+    "outputs/source_holdout_20261108/folds/GeNIS2025_fold04/split_audit.json": "b437bb5bc41438bbf8eab06ef7c8b30e722c26fa81ae202f4bc2d71f2fbda80b",
+    "outputs/source_holdout_20261108/folds/GeNIS2025_fold05/split_audit.json": "4adf20e00d82cacde75256d45749d86b0e394e6020bb90bf177d54ea03563a92",
+    "outputs/source_holdout_20261108/folds/GeNIS2025_fold06/split_audit.json": "bd68f3c78d19d9a6840c470f0126dbc6da25e1154196e7198dd056e6658232e9",
+    "outputs/source_holdout_20261108/folds/GeNIS2025_fold07/split_audit.json": "0441529bd3216978ca5503d4c7eaae1d4dd5c2ef720724cc1216aa2f90ef23fd",
+    "outputs/source_holdout_20261108/folds/GeNIS2025_fold08/split_audit.json": "d4a5dec24f5c0cd48d58bc8af1cca50d03b499c81048fd976e9cfcb02924126c",
+    "outputs/recent2025/fidelity.csv": "7d01c135b85dff7a196eece4c7955c79a093a905295027905577d4986ae247b9",
+    "outputs/recent2025/confusion_matrices.csv": "52488d99d94b212d711b57e91cec4e95195e9fc4dcfcc0be7a4e7fd7a1684d67",
+    "outputs/recent2025/predictive_metrics.csv": "5b8f6953465bfe72c0ce41565be838dc9dcbdc58c8113eee4fe215cf2c84a04e",
+    "run_audit_resolution.py": "62b287a3a90ddbedee3546f3589ec2935ee0945bf78075dbe76367ac07f384ee"
+  },
+  "outputs": {
+    "training_benign.csv": "6893af5c057e21b911984e10a573f108dac222105162fa16a10b7ecaad648ebd",
+    "purge_by_fold.csv": "801faae21d0ebb289fb39bee6f6af028d97f890ff3a9eb9643dd6cc2478cfbc0",
+    "explanation_coverage.csv": "33c83909b218c226331c4e489fa9eac8bf6225e335e092264c4e62983d56e236",
+    "scenario_overlap.json": "7e9d0c3e24a03280f03fea66c88914b8d1cf90c4d187a88ae86e38e266752f32"
+  },
+  "scope": "Reporting correction and exact raw-field overlap; no altered split, class rebalance or refit"
+}
