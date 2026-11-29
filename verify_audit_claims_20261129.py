@@ -45,14 +45,28 @@ check("raw benign share is about 10%", 0.08 < raw["benign"] / total_raw < 0.12)
 print("[1b] Training-scale samples (outputs/training_scale/metrics.csv)")
 print("     fold  train_rows  benign_in_train  benign_share  benign_in_heldout_file")
 worst = 0.0
+scale_rows = []
 for row in rows("outputs/training_scale/metrics.csv"):
     if row["model"] != "random_forest":
         continue
     train = int(row["train_rows"])
     benign = train - int(row["train_attacks"])
+    scale_rows.append(row)
     worst = max(worst, benign / train)
     print(f"     {row['fold']:>4}  {train:>10}  {benign:>15}  {benign / train:>11.3%}  {row['benign']:>22}")
 check("every training-scale sample is <0.2% benign (raw files are ~10%)", worst < 0.002)
+expected_scale = {(str(fold), str(size)) for fold in range(1, 9) for size in (10000, 40000, 160000)}
+check("all 24 unique RF fold/size samples are present",
+      len(scale_rows) == 24 and {(r["fold"], r["train_rows"]) for r in scale_rows} == expected_scale)
+check("benign training counts range from 2 to 155",
+      min(int(r["train_rows"]) - int(r["train_attacks"]) for r in scale_rows) == 2 and
+      max(int(r["train_rows"]) - int(r["train_attacks"]) for r in scale_rows) == 155)
+expected_false_alarms = {"1": [40466, 40428, 40426], "2": [41886, 41886, 41886]}
+for fold, expected in expected_false_alarms.items():
+    selected = sorted((r for r in scale_rows if r["fold"] == fold), key=lambda r: int(r["train_rows"]))
+    actual = [int(r["false_alarms"]) for r in selected]
+    print(f"     fold {fold} RF false alarms by increasing training size: {actual}")
+    check(f"fold {fold} false-alarm counts match the audit", actual == expected)
 
 # Claim 1c: rows purged in the capped source holdout are almost all benign.
 print("[1c] Capped source holdout: sampled - test - train per label (= purged rows)")
@@ -92,16 +106,21 @@ check("scenarios 3-5 differ by <=10 rows and 3/4 share an attack count",
 
 # Claim 3: the cited snapshot commit predates the budget-specific study.
 tex = (ROOT / "paper/journal/main.tex").read_text(encoding="utf-8")
+snapshot_available = subprocess.run(
+    ["git", "rev-parse", "--verify", "dc61046^{commit}"], cwd=ROOT, capture_output=True,
+).returncode == 0
+check("cited snapshot commit is available for inspection", snapshot_available)
 present = subprocess.run(
     ["git", "cat-file", "-e", "dc61046:outputs/masking_budget_20261129/contrasts.csv"],
     cwd=ROOT, capture_output=True,
 ).returncode == 0
 print(f"[3] main.tex cites dc61046: {'dc61046' in tex}; Table XVII data present at dc61046: {present}")
-check("manuscript cites a snapshot that lacks the Table XVII evidence", "dc61046" in tex and not present)
+check("manuscript cites a snapshot that lacks the Table XVII evidence",
+      snapshot_available and "dc61046" in tex and not present)
 
 # Claim 4: explanation cohorts contain almost no misclassified records.
 print("[4] Misclassified records per 100-record TreeSHAP explanation cohort")
-seen, errors = set(), defaultdict(int)
+seen, errors, cohort_sizes = set(), defaultdict(int), defaultdict(int)
 for row in rows("outputs/recent2025/fidelity.csv"):
     if row["explainer"] != "TreeSHAP":
         continue
@@ -110,10 +129,18 @@ for row in rows("outputs/recent2025/fidelity.csv"):
     if record in seen:
         continue
     seen.add(record)
+    cohort_sizes[key] += 1
     errors[key] += row["correct"] == "0"
 for key, count in sorted(errors.items()):
     print(f"     {' '.join(key)}: {count}")
 check("no cohort has more than 2 misclassified records", max(errors.values()) <= 2)
+expected_contexts = {(dataset, task, model, seed)
+                     for dataset in ("GeNIS2025", "Gotham2025")
+                     for task in ("binary", "multiclass")
+                     for model in ("random_forest", "xgboost")
+                     for seed in ("42", "52", "62")}
+check("all 24 explanation contexts contain exactly 100 unique records",
+      set(cohort_sizes) == expected_contexts and all(n == 100 for n in cohort_sizes.values()))
 
 print(f"{len(failures)} claim(s) failed" if failures else "All audit claims reproduced.")
 raise SystemExit(1 if failures else 0)
