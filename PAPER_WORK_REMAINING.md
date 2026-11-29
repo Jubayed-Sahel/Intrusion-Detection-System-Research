@@ -1,6 +1,9 @@
 # Research closeout and remaining work
 
-Updated 29 November 2026. The documented research and current editorial/reference checks are complete within their stated scopes. Author and submission details are reserved for the final step at the user’s request.
+Audit resolution, 30 November 2026: [the resolution record](AUDIT_RESOLUTION_20261130.md) documents the corrections to the journal paper and final report. All fold-level benign counts, purge composition, explanation error coverage and exact raw scenario comparisons are retained in `outputs/audit_resolution_20261130/`. Training-size conclusions are explicitly conditional on benign-depleted pools. No regrouped, rebalanced or independently retrained detector is claimed. The updated evidence snapshot is `fdc2039d16a389a205ec4d17da8db1e5ac69e474`.
+
+
+Updated 30 November 2026. The documented research and current editorial/reference checks are complete within their stated scopes. Author and submission details are reserved for the final step at the user’s request.
 
 Closeout revision, 29 November 2026: the journal draft includes the post-hoc masking-budget replay defined in `MASKING_BUDGET_PROTOCOL.md`. All 96 contrasts and connection-level differences are retained under `outputs/masking_budget_20261129/`; 88 means are positive and eight are negative. The negative means all occur in Gotham binary contexts. Holm-adjusted direction tests favor TreeSHAP in 79 contrasts and LIME in none; direction tests and mean intervals address different questions. The abstract and conclusion now distinguish four-budget averages from individual budgets. This is reuse of frozen evidence, not independent replication. The source-reading scope is unchanged; citation-context records explicitly document the abstract-only fingerprint changes.
 

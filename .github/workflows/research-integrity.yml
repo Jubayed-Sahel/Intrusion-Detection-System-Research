@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -23,6 +25,10 @@ jobs:
         run: python -B -m unittest discover -s tests -v
       - name: Verify current research artifacts and manuscripts
         run: python -B verify_research_closeout.py
+      - name: Verify historical audit findings and their resolution
+        run: |
+          python -B verify_audit_claims_20261129.py
+          python -B verify_audit_resolution.py
       - name: Verify historical research artifacts
         run: python -B verify_outputs.py
       - name: Verify expanded model-seed evidence

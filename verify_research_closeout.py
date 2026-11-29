@@ -15,6 +15,7 @@ from verify_manuscript_revision import main as verify_manuscripts
 from verify_recent_benchmark import main as verify_primary
 from audit_journal_references import audit as verify_journal_references
 from run_masking_budget import verify as verify_masking_budget
+from verify_audit_resolution import main as verify_audit_resolution
 
 
 ROOT = Path(__file__).resolve().parent
@@ -84,6 +85,7 @@ def main():
     verify_masking_budget()
     verify_manuscripts()
     verify_journal_references()
+    verify_audit_resolution()
     print(f"Research closeout passed. Checked {checked} extension hash references "
           "plus the uncapped, journal, primary and source-holdout verifiers.")
 

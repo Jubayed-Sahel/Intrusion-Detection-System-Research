@@ -71,3 +71,7 @@ See the current-study commands in `README.md`. Raw official data, prepared parqu
 `python verify_research_closeout.py` verifies the frozen evidence without retraining. The optional `--verify-raw` additionally checks the locally acquired GeNIS and Gotham inputs against the primary source records.
 
 The later local `outputs/retrain_20261021/` and `outputs/retrain_predictive_20261021/` folders are separate retraining records, not replacements for `outputs/recent2025/`. Do not merge partial explanation runs with the frozen primary tables or infer a complete explanation reproduction from predictive-only validation.
+
+## Audit resolution on 30 November 2026
+
+See [the resolution record](AUDIT_RESOLUTION_20261130.md) and [frozen evidence](outputs/audit_resolution_20261130/). `run_audit_resolution.py --verify` reconstructs the reporting tables from primary artifacts. `run_scenario_overlap.py` recomputes the exact raw-field comparison from the local official GeNIS archive. `verify_audit_resolution.py` checks the corrected manuscript and final report against those records. The report builder and retained template are under `tools/final_report/`.

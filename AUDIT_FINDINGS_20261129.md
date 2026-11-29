@@ -1,5 +1,7 @@
 # Audit findings, 29 November 2026
 
+The manuscript and final report were revised on 30 November 2026. See [the resolution and remaining limitations](AUDIT_RESOLUTION_20261130.md). This file preserves the findings about the historical manuscript; its verifier reads that version from Git history.
+
 This audit reviewed the journal manuscript (`output/pdf/xai_ids_traffic_sources_and_feature_masking.pdf`) against the code and committed artifacts at commit `ed9d49d`. The existing verifiers pass: `verify_research_closeout.py` checks 231 extension hash references, and all 55 unit tests pass. Those checks confirm that the artifacts are internally consistent. The findings below concern what the artifacts show and how the manuscript describes them.
 
 ## How to verify

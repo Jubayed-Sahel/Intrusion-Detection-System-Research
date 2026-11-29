@@ -18,6 +18,7 @@ from . import journal_audit
 from . import independent_tcp
 from . import training_scale
 from . import journal_revision
+from . import audit_resolution
 from run_masking_budget import manuscript_latex as masking_budget_latex
 
 
@@ -279,6 +280,8 @@ def export(results, project=PROJECT, journal=False):
         *body, *acknowledgments, r"\begin{thebibliography}{" + str(len(references)) + "}", *references,
         r"\end{thebibliography}", r"\end{document}",
     ])
+    if journal:
+        source = audit_resolution.revise_source(source, ROOT)
     (project / "main.tex").write_text(source, encoding="utf-8")
     return project / "main.tex"
 

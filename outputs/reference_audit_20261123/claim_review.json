@@ -15,8 +15,9 @@
       "reading_scope": "provider_record",
       "judgment": "supports_the_stated_scope",
       "review_note": "Provider record; file use and hashes checked in project provenance.",
-      "citation_context_sha256": "66f9b43896fa8f4d8850d6ce7a06027f80b7e3528de12889b4a4723fecc72e86",
-      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained."
+      "citation_context_sha256": "168eceed7a4b6c7ec2ceb953e56ed9b5d5dd5cbfeff63f78e1d28b7372419bdb",
+      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained.",
+      "context_recheck_20261130": "Reviewed against the audit response: cited source claims and source-reading scope retained; nearby study reporting now qualifies error coverage, inherited test direction, class-asymmetric purging and the corrected evidence snapshot. No new claim of external source support or full-text access."
     },
     {
       "key": "ref2",
@@ -25,8 +26,9 @@
       "reading_scope": "publisher_abstract",
       "judgment": "supports_the_stated_scope",
       "review_note": "Publisher abstract and registered authors/volume/article number; no claim about reproducing their generation pipeline.",
-      "citation_context_sha256": "66f9b43896fa8f4d8850d6ce7a06027f80b7e3528de12889b4a4723fecc72e86",
-      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained."
+      "citation_context_sha256": "168eceed7a4b6c7ec2ceb953e56ed9b5d5dd5cbfeff63f78e1d28b7372419bdb",
+      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained.",
+      "context_recheck_20261130": "Reviewed against the audit response: cited source claims and source-reading scope retained; nearby study reporting now qualifies error coverage, inherited test direction, class-asymmetric purging and the corrected evidence snapshot. No new claim of external source support or full-text access."
     },
     {
       "key": "ref3",
@@ -35,8 +37,9 @@
       "reading_scope": "provider_record",
       "judgment": "supports_the_stated_scope",
       "review_note": "Provider record and version; the full-archive checksum remains unverified.",
-      "citation_context_sha256": "5585853d8a9c391e766cf55a0f19817286033ed999205ff35ad712a32828406c",
-      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained."
+      "citation_context_sha256": "f28ad0cc0bcce5e21276cbd564da487068ea26f03996a381a511099f4c2d724e",
+      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained.",
+      "context_recheck_20261130": "Reviewed against the audit response: cited source claims and source-reading scope retained; nearby study reporting now qualifies error coverage, inherited test direction, class-asymmetric purging and the corrected evidence snapshot. No new claim of external source support or full-text access."
     },
     {
       "key": "ref4",
@@ -47,8 +50,9 @@
       "review_note": "Dataset description and methods; explicitly the cited version.",
       "local_source": "data/reference_papers/gotham2025.pdf",
       "local_sha256": "037ba7a1c857a7854a7eddcd6c7be5307864a44f413a37cbed06b738b7d6ac6f",
-      "citation_context_sha256": "5585853d8a9c391e766cf55a0f19817286033ed999205ff35ad712a32828406c",
-      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained."
+      "citation_context_sha256": "f28ad0cc0bcce5e21276cbd564da487068ea26f03996a381a511099f4c2d724e",
+      "context_recheck_20261129": "Cited text unchanged against HEAD; block fingerprint changed solely because the abstract now reports the separately verified masking-budget replay. Original source-reading scope retained.",
+      "context_recheck_20261130": "Reviewed against the audit response: cited source claims and source-reading scope retained; nearby study reporting now qualifies error coverage, inherited test direction, class-asymmetric purging and the corrected evidence snapshot. No new claim of external source support or full-text access."
     },
     {
       "key": "ref5",
@@ -410,7 +414,8 @@
       "reading_scope": "registry_identity_and_independent_calculation",
       "judgment": "supports_the_stated_scope",
       "review_note": "Crossref identity and publisher-deposited abstract where available. Publisher full-text access was unavailable; the paper uses the broad base-rate concept and its own explicit conditional calculation, not a detailed literature result.",
-      "citation_context_sha256": "8a94450804f5c77bd9119d99cc7d618683c499d17d003907567b306c9d2823b6"
+      "citation_context_sha256": "7c1131df66c75eb692df63ab609241c691ade08f56a350656289046469c72058",
+      "context_recheck_20261130": "Reviewed against the audit response: cited source claims and source-reading scope retained; nearby study reporting now qualifies error coverage, inherited test direction, class-asymmetric purging and the corrected evidence snapshot. No new claim of external source support or full-text access."
     },
     {
       "key": "ref39",
@@ -419,8 +424,9 @@
       "reading_scope": "provider_record",
       "judgment": "supports_the_stated_scope",
       "review_note": "Provider description, corporate creator, version and CSV checksum; our per-label/TCP counts come from frozen artifacts.",
-      "citation_context_sha256": "8a94450804f5c77bd9119d99cc7d618683c499d17d003907567b306c9d2823b6"
+      "citation_context_sha256": "7c1131df66c75eb692df63ab609241c691ade08f56a350656289046469c72058",
+      "context_recheck_20261130": "Reviewed against the audit response: cited source claims and source-reading scope retained; nearby study reporting now qualifies error coverage, inherited test direction, class-asymmetric purging and the corrected evidence snapshot. No new claim of external source support or full-text access."
     }
   ],
-  "context_recheck_date_local": "2026-11-29"
+  "context_recheck_date_local": "2026-11-30"
 }

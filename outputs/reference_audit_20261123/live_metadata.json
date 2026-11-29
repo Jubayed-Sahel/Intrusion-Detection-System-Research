@@ -1275,7 +1275,7 @@
       "listed_author_surnames_match": true,
       "volume_match": true,
       "page_or_article_match": true,
-      "entry": "R. Kalakoti, R. Vaarandi, H. Bahsi, and S. Nomm, \"Evaluating explainable AI for deep learning-based network intrusion detection system alert classification,\" in \\emph{Proc. 11th Int. Conf. Information Systems Security and Privacy (ICISSP)}, vol. 1, 2025, pp. 47--58, doi: \\href{https://doi.org/10.5220/0013180700003899}{10.5220/0013180700003899}. [Online]. Accepted version: \\href{https://arxiv.org/abs/2506.07882v1}{arXiv:2506.07882v1}.",
+      "entry": "R. Kalakoti, R. Vaarandi, H. Bah\\c{s}i, and S. N\\~{o}mm, \"Evaluating explainable AI for deep learning-based network intrusion detection system alert classification,\" in \\emph{Proc. 11th Int. Conf. Information Systems Security and Privacy (ICISSP)}, vol. 1, 2025, pp. 47--58, doi: \\href{https://doi.org/10.5220/0013180700003899}{10.5220/0013180700003899}. [Online]. Accepted version: \\href{https://arxiv.org/abs/2506.07882v1}{arXiv:2506.07882v1}.",
       "registered_title": "Evaluating Explainable AI for Deep Learning-Based Network Intrusion Detection System Alert Classification: ",
       "metadata": {
         "doi": "10.5220/0013180700003899",
@@ -1370,7 +1370,8 @@
         "page": "47-58",
         "article_number": null,
         "url": "https://doi.org/10.5220/0013180700003899"
-      }
+      },
+      "editorial_update_20261130": "Author-name diacritics aligned with the already stored registry metadata; bibliographic identity unchanged."
     },
     {
       "key": "ref18",
@@ -1387,7 +1388,7 @@
       "listed_author_surnames_match": true,
       "volume_match": true,
       "page_or_article_match": true,
-      "entry": "P. Hermosilla, S. Berrios, and H. Allende-Cid, \"Explainable AI for forensic analysis: A comparative study of SHAP and LIME in intrusion detection models,\" \\emph{Applied Sciences}, vol. 15, no. 13, art. 7329, 2025, doi: \\href{https://doi.org/10.3390/app15137329}{10.3390/app15137329}.",
+      "entry": "P. Hermosilla, S. Berr\\'{i}os, and H. Allende-Cid, \"Explainable AI for forensic analysis: A comparative study of SHAP and LIME in intrusion detection models,\" \\emph{Applied Sciences}, vol. 15, no. 13, art. 7329, 2025, doi: \\href{https://doi.org/10.3390/app15137329}{10.3390/app15137329}.",
       "registered_title": "Explainable AI for Forensic Analysis: A Comparative Study of SHAP and LIME in Intrusion Detection Models",
       "metadata": {
         "doi": "10.3390/app15137329",
@@ -1475,7 +1476,8 @@
         "page": "7329",
         "article_number": null,
         "url": "https://doi.org/10.3390/app15137329"
-      }
+      },
+      "editorial_update_20261130": "Author-name diacritics aligned with the already stored registry metadata; bibliographic identity unchanged."
     },
     {
       "key": "ref20",

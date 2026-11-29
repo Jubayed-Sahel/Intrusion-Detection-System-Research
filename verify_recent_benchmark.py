@@ -280,6 +280,9 @@ def _verify_manuscript(root=Path(".")):
     paper = root / "output" / "pdf" / "xai_ids_traffic_sources_and_feature_masking.pdf"
     reader = PdfReader(paper)
     text = re.sub(r"\s+", " ", "\n".join(page.extract_text() or "" for page in reader.pages))
+    # XeTeX can extract IEEE small caps as "I NTRODUCTION". Whitespace is not
+    # scientific content; preserve all letters while accepting that typography.
+    compact_text = re.sub(r'\s+', '', text).upper()
     assert 6 <= len(reader.pages) <= 12, len(reader.pages)
     assert float(reader.pages[0].mediabox.width) == 612
     assert float(reader.pages[0].mediabox.height) == 792
@@ -295,7 +298,7 @@ def _verify_manuscript(root=Path(".")):
         "CONCLUSION",
         "REFERENCES",
     ):
-        assert heading in text, heading
+        assert re.sub(r'\s+', '', heading).upper() in compact_text, heading
     for marker in (
         "E-XAI",
         "Neupane",
@@ -309,7 +312,7 @@ def _verify_manuscript(root=Path(".")):
         "Fig. 1",
         "Fig. 2",
     ):
-        assert marker in text, marker
+        assert re.sub(r'\s+', '', marker).upper() in compact_text, marker
     for forbidden in ("solves the black-box problem", "first to apply SHAP", "live deployment evidence"):
         assert forbidden not in text, forbidden
     for page in reader.pages:

@@ -87,7 +87,7 @@ def revise_paragraph(content):
 
 def revise_reference(reference):
     overrides = {
-        17: r'\bibitem{ref17} R. Kalakoti, R. Vaarandi, H. Bahsi, and S. Nomm, '
+        17: r'\bibitem{ref17} R. Kalakoti, R. Vaarandi, H. Bah\c{s}i, and S. N\~{o}mm, '
             r'"Evaluating explainable AI for deep learning-based network intrusion detection system '
             r'alert classification," in \emph{Proc. 11th Int. Conf. Information Systems Security '
             r'and Privacy (ICISSP)}, vol. 1, 2025, pp. 47--58, doi: '
@@ -109,6 +109,8 @@ def revise_reference(reference):
             'https://proceedings.neurips.cc/paper_files/paper/2019/hash/fe4b8556000d0f0cae99daa5c5c5a410-Abstract.html').replace('Author preprint', 'NeurIPS proceedings')
     if reference.startswith(r'\bibitem{ref27}'):
         return reference.replace('A. Loland', r'A. L{\o}land')
+    if reference.startswith(r'\bibitem{ref19}'):
+        return reference.replace('S. Berrios', r"S. Berr\'{i}os")
     if reference.startswith(r'\bibitem{ref37}'):
         return reference.replace('Zenodo, 2025,', 'IEEE DataPort, 2025,') + (
             r' [Online]. Mirror: \href{https://zenodo.org/records/14887131}{Zenodo record 14887131}.')

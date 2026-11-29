@@ -104,8 +104,10 @@ sizes = [genis["source_files"][i]["parsed_rows"] for i in (2, 3, 4)]
 check("scenarios 3-5 differ by <=10 rows and 3/4 share an attack count",
       max(sizes) - min(sizes) <= 10 and attacks[3] == attacks[4])
 
-# Claim 3: the cited snapshot commit predates the budget-specific study.
-tex = (ROOT / "paper/journal/main.tex").read_text(encoding="utf-8")
+# Claim 3 concerns the manuscript audited at ed9d49d, not its later corrections.
+tex = subprocess.check_output(
+    ['git', 'show', 'ed9d49d:paper/journal/main.tex'], cwd=ROOT,
+).decode('utf-8')
 snapshot_available = subprocess.run(
     ["git", "rev-parse", "--verify", "dc61046^{commit}"], cwd=ROOT, capture_output=True,
 ).returncode == 0
@@ -114,7 +116,7 @@ present = subprocess.run(
     ["git", "cat-file", "-e", "dc61046:outputs/masking_budget_20261129/contrasts.csv"],
     cwd=ROOT, capture_output=True,
 ).returncode == 0
-print(f"[3] main.tex cites dc61046: {'dc61046' in tex}; Table XVII data present at dc61046: {present}")
+print(f"[3] Historical ed9d49d main.tex cites dc61046: {'dc61046' in tex}; Table XVII data present at dc61046: {present}")
 check("manuscript cites a snapshot that lacks the Table XVII evidence",
       snapshot_available and "dc61046" in tex and not present)
 

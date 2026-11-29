@@ -37,6 +37,8 @@ def load_training_scale(root):
     fixed = metrics.groupby("fold")[["test_rows", "attacks", "benign", "pool_rows"]].nunique()
     if not fixed.eq(1).all().all():
         raise ValueError("Training-size comparisons require identical test and pool coverage")
+    if not metrics.groupby(['fold', 'train_rows']).train_attacks.nunique().eq(1).all():
+        raise ValueError('Both models must use the same training class composition')
     source = pd.read_csv(root / "outputs/extended_validation_20261108/uncapped_GeNIS2025/coverage.csv")
     expected_rows = source.set_index("fold")["raw"]
     if (metrics.fold.map(expected_rows) != metrics.test_rows).any():
@@ -78,15 +80,21 @@ def manuscript_text(root):
         "We tested binary detector sensitivity to training size in the eight GeNIS source holdouts. "
         "Uniform nested training samples of 10,000, 40,000, and 160,000 rows per fold come from the other "
         "seven files after excluding every row whose FlowID appears anywhere in the held-out file. "
-        "Raw class mix is preserved in expectation, and the original model weighting, settings, and seed 42 "
+        "The eligible post-purge pool class mix is preserved in expectation, not the unpurged source mix. "
+        "The original model weighting, settings, and seed 42 "
         "are fixed. Preprocessing is fitted separately on each training prefix. Within each fold, all sizes "
         f"score exactly the same complete source file. Together these files contain {totals:,} test rows.",
         " ".join(details),
         f"In GeNIS scenario 4, XGBoost misses {misses[0]:,}, {misses[1]:,}, and {misses[2]:,} of "
         f"{attacks:,} attacks as training size increases. The corresponding training cohorts contain "
         f"only {benign_train[0]}, {benign_train[1]}, and {benign_train[2]} benign rows. "
+        "Across all eight folds and three sizes, training cohorts contain only 2--155 benign rows "
+        "(0.02--0.12%); this severe depletion is not confined to scenario 4. "
+        "In fold 1, Random Forest flags 40,466, 40,428 and 40,426 of 40,474 benign test rows as size increases; "
+        "in fold 2 it flags 41,886 of 41,936 at every size. "
         "This is a post-hoc, descriptive GeNIS analysis "
         "with overlapping training pools and one nested draw per scenario. Larger samples can add coverage "
         "of different connections and attack categories. This experiment addresses binary detection "
-        "under scenario separation within one testbed."
+        "under scenario separation within one testbed, conditional on strongly benign-depleted training pools. "
+        "It does not identify the separate causal effects of training size, imbalance and source differences."
     ]

@@ -149,7 +149,8 @@ def audit(refresh=False, overlap=False):
     pdf_body = pdf_text.rsplit("REFERENCES", 1)[0]
     for key, _ in entries:
         number = key[3:]
-        if not re.search(r"\[" + number + r"\]", pdf_body):
+        # TeX engines can insert extraction whitespace inside a visual citation.
+        if not re.search(r"\[\s*" + number + r"\s*\]", pdf_body):
             raise ValueError(f"Reference {number} missing from PDF body")
     if re.search(r"\?\?|undefined", pdf_text, flags=re.I):
         raise ValueError("Unresolved PDF text or citation")

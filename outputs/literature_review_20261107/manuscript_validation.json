@@ -1,5 +1,5 @@
 {
-  "checked_date": "2026-11-29",
+  "checked_date": "2026-11-30",
   "scope": "Local consistency and formatting; not author approval or venue certification",
   "citation_structure": {
     "references": 37,
@@ -155,13 +155,13 @@
   "local_acquired_pdfs": 18,
   "local_pdf_hashes_rechecked": 18,
   "journal_report": {
-    "pages": 11,
+    "pages": 12,
     "searchable": true,
     "embedded_fonts": true,
     "type3_fonts": 0,
-    "font_references_checked": 40,
+    "font_references_checked": 43,
     "anonymous": false,
-    "sha256": "89e86ade223266c83dd472aeb3f867d27910a00dbed73c628276b7c1c3802a35"
+    "sha256": "9bac31753ebc26b35dd6b9c634285f3e2d44f654b1c1b254181d7de399f2652c"
   },
   "journal_references": 39
 }
